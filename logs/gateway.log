@@ -648,3 +648,33 @@
 2026-11-16 19:47:54,232 INFO gateway.run: Cron scheduler will tick 8 profile(s): ['default', 'backend', 'frontend', 'qa', 'researcher', 'reviewer', 'supermaster', 'writer']
 2026-11-16 19:47:54,240 INFO gateway.run: Gateway housekeeping started (interval=60s)
 2026-11-16 19:47:59,231 INFO gateway.run: kanban dispatcher: embedded in gateway (interval=60.0s)
+2026-11-16 21:21:42,117 INFO gateway.run: Received UNKNOWN as a planned gateway stop — exiting cleanly
+2026-11-16 21:21:42,117 WARNING gateway.run: Shutdown context: signal=UNKNOWN under_systemd=yes parent_pid=245 parent_name=systemd loadavg_1m=0.86
+2026-11-16 21:21:42,168 INFO gateway.run: Stopping gateway...
+2026-11-16 21:21:42,181 INFO gateway.run: Shutdown phase: notify_active_sessions done at +0.01s
+2026-11-16 21:21:42,187 INFO gateway.run: Shutdown phase: drain done at +0.02s (drain took 0.00s, timed_out=False, active_at_start=0, active_now=0, cron_at_start=0, cron_now=0, api_at_start=0, api_now=0, deferred_at_start=0, deferred_now=0)
+2026-11-16 21:21:42,188 INFO gateway.run: Shutdown phase: all adapters disconnected at +0.02s
+2026-11-16 21:21:42,209 INFO gateway.run: Gateway housekeeping stopped
+2026-11-16 21:21:42,210 INFO gateway.run: Shutdown phase: final-cleanup tool kill done at +0.04s
+2026-11-16 21:21:42,213 INFO gateway.run: Shutdown phase: executor quiesced at +0.04s
+2026-11-16 21:21:42,492 INFO gateway.run: Shutdown phase: SessionDB close done at +0.32s
+2026-11-16 21:21:42,497 INFO gateway.run: Received SIGTERM as a planned gateway stop — exiting cleanly
+2026-11-16 21:21:42,498 WARNING gateway.run: Shutdown context: signal=SIGTERM under_systemd=yes parent_pid=245 parent_name=systemd loadavg_1m=0.86
+2026-11-16 21:21:42,548 INFO gateway.run: Gateway stopped (total teardown 0.38s)
+2026-12-05 09:56:35,997 INFO gateway.control_socket: Gateway control socket listening at /home/rafi_ansf/.hermes/gateway.sock
+2026-12-05 09:56:40,402 INFO gateway.run: Starting Hermes Gateway...
+2026-12-05 09:56:40,407 INFO gateway.run: Session storage: /home/rafi_ansf/.hermes/sessions
+2026-12-05 09:56:40,665 INFO gateway.run: Agent budget: max_iterations=150 (agent.max_turns from config.yaml, else the HERMES_MAX_ITERATIONS bridge)
+2026-12-05 09:56:40,666 INFO gateway.run: Secret redaction: ENABLED (tool output, logs, and chat responses are scrubbed before delivery)
+2026-12-05 09:56:41,136 INFO gateway.run: Previous gateway exited cleanly — skipping session suspension
+2026-12-05 09:56:50,635 WARNING gateway.run: No messaging platforms enabled.
+2026-12-05 09:56:50,639 INFO gateway.run: Gateway will continue running for cron job execution.
+2026-12-05 09:56:52,742 INFO gateway.run: Model context warmed: hermes-kode -> 262144 tokens (config)
+2026-12-05 09:56:52,745 INFO gateway.run: Turn machinery warmed in 11.6s (20 tool schema(s) materialized)
+2026-12-05 09:56:53,903 INFO gateway.run: Channel directory built: 0 target(s)
+2026-12-05 09:56:54,115 INFO gateway.run: Press Ctrl+C to stop
+2026-12-05 09:56:54,126 INFO gateway.run: kanban dispatcher: holding singleton dispatcher lock (/home/rafi_ansf/.hermes/kanban/.dispatcher.lock)
+2026-12-05 09:56:54,133 INFO gateway.run: kanban dispatcher: kanban.max_in_progress unset; using memory-derived default max_in_progress=5 (set kanban.max_in_progress in config.yaml to override)
+2026-12-05 09:56:54,142 INFO gateway.run: Cron scheduler will tick 8 profile(s): ['default', 'backend', 'frontend', 'qa', 'researcher', 'reviewer', 'supermaster', 'writer']
+2026-12-05 09:56:54,172 INFO gateway.run: Gateway housekeeping started (interval=60s)
+2026-12-05 09:56:59,144 INFO gateway.run: kanban dispatcher: embedded in gateway (interval=60.0s)
