@@ -1073,3 +1073,67 @@ hermes(299)-+-timeout(30959)
 [Mon Nov 16 19:47:47 2026] WSL (88) ERROR: CheckConnection: getaddrinfo() failed: -5
 [Mon Nov 16 19:48:28 2026] hv_balloon: Max. dynamic memory size: 3072 MB
 === end ===
+=== shutdown diagnostic @ SIGTERM ===
+--- date ---
+2026-12-05T03:12:06Z
+--- ps (top 60 by cpu, comm only) ---
+    PID    PPID USER     %CPU %MEM STAT COMMAND
+   6400    6398 rafi_an+ 22.2  0.1 R    ps
+   6396     335 rafi_an+ 18.0  0.2 Ss   timeout
+   6398    6396 rafi_an+ 12.5  0.1 S    bash
+    335     288 rafi_an+  8.6 10.8 Rsl  hermes
+    299       1 mysql     1.8  0.0 Rs   mysqld
+    101       1 root      0.3  0.3 Ss   systemd-udevd
+      1       0 root      0.2  0.5 Ss   systemd
+   6326     101 root      0.1  0.2 S    (udev-worker)
+   6325     101 root      0.1  0.2 S    (udev-worker)
+     51       1 root      0.1  0.5 S<s  systemd-journal
+   6402    6398 rafi_an+  0.0  0.2 S    head
+   6401    6398 rafi_an+  0.0  0.0 S    bash
+   6327     101 root      0.0  0.1 S    (udev-worker)
+   6324     101 root      0.0  0.2 S    (udev-worker)
+   6323     101 root      0.0  0.1 S    (udev-worker)
+   6322     101 root      0.0  0.2 S    (udev-worker)
+   6312     101 root      0.0  0.2 S    (udev-worker)
+   6311     101 root      0.0  0.2 S    (udev-worker)
+    290     288 rafi_an+  0.0  0.1 S    (sd-pam)
+    288       1 rafi_an+  0.0  0.4 Ss   systemd
+    172       1 root      0.0  0.3 Ss   systemd-logind
+    149       1 message+  0.0  0.1 Ss   dbus-daemon
+     90       1 systemd+  0.0  0.4 Ss   systemd-resolve
+      3       2 root      0.0  0.0 S+   init-watcher
+      2       1 root      0.0  0.0 Sl+  init-systemd(Ub
+--- pstree of self ---
+hermes(335)-+-timeout(6396)---bash(6398)-+-head(6406)
+            |                            `-pstree(6405)
+            |-{hermes}(1099)
+            |-{hermes}(1100)
+            |-{hermes}(1101)
+            |-{hermes}(1355)
+            |-{hermes}(1377)
+            |-{hermes}(1518)
+            `-{hermes}(1740)
+--- loadavg ---
+0.29 0.18 0.17 4/153 6410
+--- recent dmesg (oom/killed) ---
+[Sat Dec  5 09:56:16 2026] misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+[Sat Dec  5 09:56:16 2026] misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+[Sat Dec  5 09:56:16 2026] misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+[Sat Dec  5 09:56:16 2026] misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -2
+[Sat Dec  5 09:56:16 2026] misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+[Sat Dec  5 09:56:16 2026] misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+[Sat Dec  5 09:56:16 2026] misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+[Sat Dec  5 09:56:16 2026] misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -2
+[Sat Dec  5 09:56:16 2026] systemd-journald[51]: Collecting audit messages is disabled.
+[Sat Dec  5 09:56:17 2026] systemd-journald[51]: Received client request to flush runtime journal.
+[Sat Dec  5 09:56:17 2026] misc dxg: dxgk: dxgkio_reserve_gpu_va: Ioctl failed: -75
+[Sat Dec  5 09:56:19 2026] ACPI: battery: Slot [BAT1] (battery present)
+[Sat Dec  5 09:56:19 2026] WSL (90) ERROR: CheckConnection: getaddrinfo() failed: -5
+[Sat Dec  5 09:56:19 2026] ACPI: AC: AC Adapter [AC1] (on-line)
+[Sat Dec  5 09:56:19 2026] kvm_intel: Using Hyper-V Enlightened VMCS
+[Sat Dec  5 09:56:19 2026] vmentry_ctrl unsupported with eVMCS: 0x100000
+[Sat Dec  5 09:56:19 2026] vmexit_ctrl unsupported with eVMCS: 0x10000000
+[Sat Dec  5 09:56:22 2026] TCP: eth0: Driver has suspect GRO implementation, TCP performance may be compromised.
+[Sat Dec  5 09:56:26 2026] WSL (2 - init-systemd(Ubuntu)) ERROR: WaitForBootProcess:3711: /sbin/init failed to start within 10000ms
+[Sat Dec  5 09:56:58 2026] hv_balloon: Max. dynamic memory size: 3072 MB
+=== end ===
